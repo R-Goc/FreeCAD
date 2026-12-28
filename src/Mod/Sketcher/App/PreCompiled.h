@@ -39,6 +39,10 @@
 #include <format>
 #include <vector>
 
+// Eigen
+#include <Eigen/QR>
+#include <Eigen/Sparse>
+
 // Qt
 #include <QDateTime>
 

@@ -41,6 +41,10 @@
 #include <filesystem>
 #include <format>
 
+// Eigen
+#include <Eigen/QR>
+#include <Eigen/Sparse>
+
 // Boost
 #include <boost/core/ignore_unused.hpp>
 #include <boost/math/special_functions/fpclassify.hpp>
