@@ -115,6 +115,18 @@ endif(MSVC)
 target_link_libraries(area-native ${area_native_LIBS} Import Clipper2::Clipper2Z)
 SET_BIN_DIR(area-native)
 
+if(FREECAD_USE_PCH)
+    target_precompile_headers(area-native PRIVATE
+        "$<$<COMPILE_LANGUAGE:CXX>:<algorithm$<ANGLE-R>>"
+        "$<$<COMPILE_LANGUAGE:CXX>:<cmath$<ANGLE-R>>"
+        "$<$<COMPILE_LANGUAGE:CXX>:<list$<ANGLE-R>>"
+        "$<$<COMPILE_LANGUAGE:CXX>:<memory$<ANGLE-R>>"
+        "$<$<COMPILE_LANGUAGE:CXX>:<string$<ANGLE-R>>"
+        "$<$<COMPILE_LANGUAGE:CXX>:<vector$<ANGLE-R>>"
+        "$<$<COMPILE_LANGUAGE:CXX>:<clipper2/clipper.h$<ANGLE-R>>"
+    )
+endif()
+
 target_link_libraries(area area-native ${area_LIBS} ${area_native_LIBS})
 target_compile_warn_error(area)
 target_compile_warn_error(area-native)
