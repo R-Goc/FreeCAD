@@ -26,6 +26,8 @@
 #include <QObject>
 #include <QPointer>
 #include <QLabel>
+#include <Base/Placement.h>
+#include <Base/Vector3D.h>
 #include <Gui/QuantitySpinBox.h>
 
 #include "SoDatumLabel.h"

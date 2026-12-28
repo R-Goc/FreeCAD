@@ -29,9 +29,8 @@
 
 #include "ExpressionBinding.h"
 #include "ExpressionCompleter.h"
-#include "MetaTypes.h"
+#include "QuantityMetaType.h"
 #include "Widgets.h"
-
 
 #ifdef Q_MOC_RUN
 Q_DECLARE_METATYPE(Base::Quantity)

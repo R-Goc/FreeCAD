@@ -1365,6 +1365,7 @@ SET(FreeCADGui_SRCS
     ModuleIO.h
     Notifications.h
     PreCompiled.h
+    QuantityMetaType.h
     QtAll.h
     Control.h
     SpaceballEvent.h

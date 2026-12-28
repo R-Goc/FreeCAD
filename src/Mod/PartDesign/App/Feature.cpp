@@ -38,8 +38,10 @@
 #include <set>
 #include <vector>
 
+#include <App/Application.h>
 #include "App/Datums.h"
 #include <App/Document.h>
+#include <Base/Parameter.h>
 #include <App/DocumentObject.h>
 #include <App/ElementNamingUtils.h>
 #include <App/FeaturePythonPyImp.h>

@@ -27,7 +27,8 @@
 #include <QMetaType>
 #include <QVariant>
 
-#include <Gui/MetaTypes.h>
+#include <Base/BaseClass.h>
+#include <Gui/QuantityMetaType.h>
 
 #include <Mod/Material/MaterialGlobal.h>
 
@@ -81,14 +82,8 @@ public:
     {
         return _value;
     }
-    QList<QVariant> getList()
-    {
-        return _value.value<QList<QVariant>>();
-    }
-    const QList<QVariant> getList() const
-    {
-        return _value.value<QList<QVariant>>();
-    }
+    QList<QVariant> getList();
+    const QList<QVariant> getList() const;
     virtual bool isNull() const;
     virtual bool isEmpty() const;
 
