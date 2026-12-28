@@ -26,7 +26,6 @@
 #include <App/DepEdge.h>
 #include <App/TransactionalObject.h>
 #include <App/PropertyExpressionEngine.h>
-#include <App/PropertyGeo.h>
 #include <App/PropertyLinks.h>
 #include <App/PropertyStandard.h>
 #include <Base/SmartPtrPy.h>
@@ -52,6 +51,7 @@ class Document;
 class DocumentObjectGroup;
 class DocumentObjectPy;
 class Expression;
+class PropertyPlacement;
 
 // clang-format off
 /// Defines the position of the status bits for document objects.

@@ -26,6 +26,8 @@
 #include <QDockWidget>
 #include <QStatusBar>
 
+#include <App/PropertyGeo.h>
+
 
 #include "Workbench.h"
 #include "WorkbenchManipulator.h"

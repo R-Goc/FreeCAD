@@ -80,8 +80,16 @@ public:
      */
     bool operator<(const DepEdge& other) const noexcept
     {
-        return std::tie(fromObj, fromProp, toObj, toProp) <
-               std::tie(other.fromObj, other.fromProp, other.toObj, other.toProp);
+        if (fromObj != other.fromObj) {
+            return fromObj < other.fromObj;
+        }
+        if (fromProp != other.fromProp) {
+            return fromProp < other.fromProp;
+        }
+        if (toObj != other.toObj) {
+            return toObj < other.toObj;
+        }
+        return toProp < other.toProp;
     }
 
     /// Check if two DepEdge objects are equal.
