@@ -717,4 +717,24 @@ PyObject* ConsoleSingleton::sGetObservers(PyObject* /*self*/, PyObject* args)
     PY_CATCH
 }
 
+void ConsoleSingleton::sendFormatted(
+    LogStyle category,
+    IntendedRecipient recipient,
+    ContentType content,
+    const std::string& notifiername,
+    std::string_view fmt,
+    std::format_args args
+)
+{
+    std::string formatted = std::vformat(fmt, args);
+
+    if (connectionMode == Direct) {
+        notifyPrivate(category, recipient, content, notifiername, formatted);
+    }
+    else {
+        const auto type = getConsoleMsg(category);
+        postEvent(type, recipient, content, notifiername, formatted);
+    }
+}
+
 ILogger::~ILogger() = default;

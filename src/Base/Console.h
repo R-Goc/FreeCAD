@@ -350,6 +350,11 @@ public:
         return format;
     }
 
+    constexpr std::string_view get() const
+    {
+        return format.get();
+    }
+
 private:
     std::format_string<Args...> format;
 };
@@ -793,6 +798,14 @@ private:
         const std::string& notifiername,
         const std::string& msg
     ) const;
+    void sendFormatted(
+        LogStyle category,
+        IntendedRecipient recipient,
+        ContentType content,
+        const std::string& notifiername,
+        std::string_view fmt,
+        std::format_args args
+    );
 
     // singleton
     static void Destruct();
@@ -1149,15 +1162,14 @@ void Base::ConsoleSingleton::send(
     Args&&... args
 )
 {
-    std::string formatted = std::format(fmt, std::forward<Args>(args)...);
-
-    if (connectionMode == Direct) {
-        notify<category, recipient, contenttype>(notifiername, formatted);
-    }
-    else {
-        const auto type = getConsoleMsg(category);
-        postEvent(type, recipient, contenttype, notifiername, formatted);
-    }
+    sendFormatted(
+        category,
+        recipient,
+        contenttype,
+        notifiername,
+        fmt.get(),
+        std::make_format_args(args...)
+    );
 }
 
 template<

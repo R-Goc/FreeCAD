@@ -98,6 +98,11 @@ void Diagnostics::clear()
     alreadyReported().clear();
 }
 
+void Diagnostics::reportFormatted(std::string_view format, std::format_args args)
+{
+    emit(std::vformat(format, args));
+}
+
 void Diagnostics::emit(const std::string& message)
 {
     const auto& scopes = resolutionScopes();
