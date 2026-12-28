@@ -28,6 +28,7 @@
 #include <Mod/Part/App/PartFeature.h>
 #include <Mod/Part/App/Tools.h>
 #include <Base/BaseClass.h>
+#include <Base/Console.h>
 #include <Base/Matrix.h>
 #include <Base/Precision.h>
 #include <Base/Quantity.h>

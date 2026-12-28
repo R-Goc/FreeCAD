@@ -93,6 +93,16 @@ MaterialValue& MaterialValue::operator=(const MaterialValue& other)
     return *this;
 }
 
+QList<QVariant> MaterialValue::getList()
+{
+    return _value.value<QList<QVariant>>();
+}
+
+const QList<QVariant> MaterialValue::getList() const
+{
+    return _value.value<QList<QVariant>>();
+}
+
 bool MaterialValue::operator==(const MaterialValue& other) const
 {
     if (this == &other) {
