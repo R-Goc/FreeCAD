@@ -163,6 +163,17 @@ endif()
 
 foreach (exe ${TestExecutables})
     keep_python_linked(${exe})
+    if(FREECAD_USE_PCH)
+        target_precompile_headers(${exe} PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:<gtest/gtest.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<algorithm$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<filesystem$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<format$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<memory$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<string$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<vector$<ANGLE-R>>"
+        )
+    endif()
     if(WIN32)
         if(CMAKE_CONFIGURATION_TYPES)
             set(OUTPUT_DIR ${CMAKE_BINARY_DIR}/bin)
