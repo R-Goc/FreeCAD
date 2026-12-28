@@ -25,6 +25,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <cmath>
@@ -40,6 +41,9 @@
 #include <sstream>
 #include <stdexcept>
 #include <vector>
+#include <ranges>
+#include <filesystem>
+#include <format>
 
 // OpenCasCade
 #include <BRepAdaptor_Curve.hxx>

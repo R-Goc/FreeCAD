@@ -22,6 +22,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <cmath>
@@ -36,6 +37,9 @@
 #include <memory>
 #include <string_view>
 #include <vector>
+#include <ranges>
+#include <filesystem>
+#include <format>
 
 // Boost
 #include <boost/core/ignore_unused.hpp>

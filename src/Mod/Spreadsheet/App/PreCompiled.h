@@ -23,6 +23,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // STL
 #include <algorithm>
@@ -33,6 +34,9 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 
 // boost
 #include <boost/algorithm/string/predicate.hpp>

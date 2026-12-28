@@ -24,6 +24,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <cinttypes>
@@ -33,6 +34,8 @@
 #include <map>
 #include <sstream>
 #include <string>
+#include <ranges>
+#include <filesystem>
 #include <vector>
 #include <unordered_map>
 

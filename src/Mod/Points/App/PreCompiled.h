@@ -25,6 +25,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <cstdio>
@@ -37,6 +38,9 @@
 #include <set>
 #include <sstream>
 #include <vector>
+#include <ranges>
+#include <filesystem>
+#include <format>
 
 // boost
 #include <boost/algorithm/string.hpp>

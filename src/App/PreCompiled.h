@@ -22,6 +22,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <cassert>
@@ -65,6 +66,8 @@
 #include <set>
 #include <stack>
 #include <string>
+#include <ranges>
+#include <filesystem>
 #include <tuple>
 #include <unordered_map>
 #include <unordered_set>

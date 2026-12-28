@@ -25,12 +25,16 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
+#include <ranges>
 
 
 // STL
 #include <algorithm>
 #include <limits>
 #include <memory>
+#include <filesystem>
+#include <format>
 
 // boost
 #include <boost/math/special_functions/fpclassify.hpp>

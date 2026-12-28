@@ -25,6 +25,10 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
+#include <ranges>
+#include <filesystem>
+#include <format>
 
 #ifdef FC_OS_WIN32
 # include <windows.h>

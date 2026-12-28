@@ -22,6 +22,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 
 // standard
@@ -34,6 +35,8 @@
 #include <ranges>
 #include <sstream>
 #include <string>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 // Qt

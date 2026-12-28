@@ -22,12 +22,16 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
+#include <ranges>
 
 // standard
 #include <stdexcept>
 
 // STL
 #include <memory>
+#include <filesystem>
+#include <format>
 #include <sstream>
 
 // Qt

@@ -22,9 +22,13 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // STL
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 
 // opencascade
 #include <Mod/Part/App/OpenCascadeAll.h>
