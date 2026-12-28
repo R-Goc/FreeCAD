@@ -25,6 +25,7 @@
 #include <chrono>
 
 #include "DocumentObject.h"
+#include "PropertyBoolList.h"
 #include "PropertyGeo.h"
 #include "PropertyLinks.h"
 #include "PropertyPythonObject.h"

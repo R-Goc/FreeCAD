@@ -292,6 +292,7 @@ SET(Properties_HPP_SRCS
     PropertyGeo.h
     PropertyLinks.h
     PropertyPythonObject.h
+    PropertyBoolList.h
     PropertyStandard.h
     PropertyUnits.h
     PropertyExpressionEngine.h

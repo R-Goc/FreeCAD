@@ -31,6 +31,7 @@
 #include "DocumentObjectExtension.h"
 #include "FeaturePython.h"
 #include "GroupExtension.h"
+#include "PropertyBoolList.h"
 #include "PropertyLinks.h"
 #include "SuppressibleExtension.h"
 
