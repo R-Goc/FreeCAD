@@ -129,6 +129,28 @@ macro(SetupBundledCoinPivy)
         "$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/3rdParty/coin/include>"
         "$<BUILD_INTERFACE:${CMAKE_BINARY_DIR}/src/3rdParty/coin/include>"
     )
+    if (FREECAD_USE_PCH)
+        target_precompile_headers(Coin PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:<algorithm$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cassert$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cmath$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cstddef$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cstdio$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cstdlib$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cstring$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<memory$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<string$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<vector$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbBasic.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbByteBuffer.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbString.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbVec3f.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbColor.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbMatrix.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbRotation.h$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Inventor/SbBox3f.h$<ANGLE-R>>"
+        )
+    endif ()
     if (UNIX AND NOT APPLE)
         # Coin directly loads sibling libraries such as libEGL.  The RUNPATH of
         # a library that loads Coin is not used to resolve Coin's dependencies.
