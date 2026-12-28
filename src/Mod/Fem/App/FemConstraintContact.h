@@ -26,6 +26,8 @@
 
 #pragma once
 
+#include <App/PropertyBoolList.h>
+
 #include "FemConstraint.h"
 
 namespace Fem

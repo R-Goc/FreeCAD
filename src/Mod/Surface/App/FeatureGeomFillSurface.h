@@ -22,6 +22,7 @@
 
 #pragma once
 
+#include <App/PropertyBoolList.h>
 #include <App/PropertyLinks.h>
 #include <Mod/Part/App/FeaturePartSpline.h>
 #include <Mod/Surface/SurfaceGlobal.h>

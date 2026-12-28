@@ -44,6 +44,7 @@
 #include <Base/PyWrapParseTupleAndKeywords.h>
 
 #include "PropertyStandard.h"
+#include "PropertyBoolList.h"
 #include "Application.h"
 #include "Document.h"
 #include "DocumentObject.h"
