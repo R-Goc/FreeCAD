@@ -31,13 +31,12 @@
 #include <Gui/Document.h>
 #include <Gui/Selection/Selection.h>
 
-#include "DAGModel.h"
-
 
 namespace Gui
 {
 namespace DAG
 {
+class Model;
 //! @brief view for DAG viewer
 class View: public QGraphicsView, public SelectionObserver
 {
