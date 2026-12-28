@@ -26,6 +26,20 @@ if (BUILD_ASSEMBLY AND NOT FREECAD_USE_EXTERNAL_ONDSELSOLVER)
     endif()
     add_subdirectory(OndselSolver)
     SET_BIN_DIR(OndselSolver)
+    if(FREECAD_USE_PCH)
+        target_precompile_headers(OndselSolver PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:<algorithm$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cmath$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<functional$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<iostream$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<map$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<memory$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<set$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<sstream$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<string$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<vector$<ANGLE-R>>"
+        )
+    endif()
 endif()
 
 if (BUILD_TRACY_FRAME_PROFILER)

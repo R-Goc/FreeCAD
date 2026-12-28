@@ -312,6 +312,25 @@ endif(WIN32)
     set_target_properties(NETGENPlugin PROPERTIES CXX_STANDARD 17) # Standard std=c++1y could work as well
 endif (BUILD_FEM_NETGEN)
 
+if(FREECAD_USE_PCH)
+    foreach(_smesh_target SMDS SMESH StdMeshers)
+        target_precompile_headers(${_smesh_target} PRIVATE
+            "$<$<COMPILE_LANGUAGE:CXX>:<algorithm$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<cmath$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<iostream$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<list$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<map$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<memory$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<set$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<sstream$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<string$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<vector$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<Standard_TypeDef.hxx$<ANGLE-R>>"
+            "$<$<COMPILE_LANGUAGE:CXX>:<TopoDS_Shape.hxx$<ANGLE-R>>"
+        )
+    endforeach()
+endif()
+
 if(WIN32)
     INSTALL(TARGETS SMDS Driver DriverSTL DriverDAT DriverUNV SMESHDS SMESH MEFISTO2 StdMeshers
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
