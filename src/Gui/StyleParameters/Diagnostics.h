@@ -116,13 +116,14 @@ public:
     template<typename... Args>
     static void report(std::format_string<Args...> format, Args&&... args)
     {
-        emit(std::format(format, std::forward<Args>(args)...));
+        reportFormatted(format.get(), std::make_format_args(args...));
     }
 
     /// Forgets which messages have already been reported.
     static void clear();
 
 private:
+    static void reportFormatted(std::string_view format, std::format_args args);
     static void emit(const std::string& message);
     static void remove(std::size_t id);
 };
