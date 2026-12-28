@@ -75,6 +75,8 @@
 
 // Boost
 #include <boost_graph_adjacency_list.hpp>
+#include <boost/graph/depth_first_search.hpp>
+#include <boost/graph/strong_components.hpp>
 #include <fastsignals/signal.h>
 
 #include <boost/program_options.hpp>
