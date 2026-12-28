@@ -25,6 +25,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <ios>
@@ -37,6 +38,9 @@
 #include <random>
 #include <sstream>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 // Qt Toolkit

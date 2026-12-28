@@ -22,6 +22,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 #ifdef FC_OS_WIN32
 #include <windows.h>
@@ -39,6 +40,9 @@
 #include <random>
 #include <sstream>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 // Qt

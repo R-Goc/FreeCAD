@@ -22,6 +22,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 
 // standard
@@ -39,6 +40,9 @@
 #include <sstream>
 #include <stack>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 // Boost

@@ -25,3 +25,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
+#include <ranges>
+#include <filesystem>
+#include <format>

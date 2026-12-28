@@ -25,6 +25,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 #include <Mod/Part/PartGlobal.h>
 
@@ -43,6 +44,9 @@
 #include <map>
 #include <sstream>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 // OpenCasCade

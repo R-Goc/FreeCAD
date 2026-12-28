@@ -22,6 +22,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 
 // STL
@@ -31,6 +32,9 @@
 #include <memory>
 
 #include <vector>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <sstream>
 #include <iostream>
 

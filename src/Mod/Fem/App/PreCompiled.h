@@ -40,6 +40,9 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 // Boost
@@ -47,6 +50,7 @@
 #include <boost/tokenizer.hpp>
 
 #include <Python.h>
+#include <CXX/Objects.hxx>
 #include <QFileInfo>
 #include <QStandardPaths>
 

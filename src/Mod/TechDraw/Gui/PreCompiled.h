@@ -25,6 +25,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 #ifdef FC_OS_WIN32
 #endif
@@ -40,6 +41,9 @@
 #include <algorithm>
 #include <regex>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 #ifdef FC_OS_WIN32

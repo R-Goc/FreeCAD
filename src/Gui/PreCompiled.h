@@ -24,6 +24,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <cstdio>
@@ -58,6 +59,8 @@
 #include <sstream>
 #include <stack>
 #include <string>
+#include <filesystem>
+#include <format>
 #include <ranges>
 #include <tuple>
 #include <unordered_map>

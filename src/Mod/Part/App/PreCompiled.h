@@ -25,6 +25,7 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
 
 #include <Mod/Part/PartGlobal.h>
 
@@ -48,6 +49,9 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <vector>
 
 // Qt

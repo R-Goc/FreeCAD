@@ -25,6 +25,10 @@
 #pragma once
 
 #include <FCConfig.h>
+#include <CXX/Objects.hxx>
+#include <ranges>
+#include <filesystem>
+#include <format>
 
 // pcl headers include <boost/bind.hpp> instead of <boost/bind/bind.hpp>
 #ifndef BOOST_BIND_GLOBAL_PLACEHOLDERS

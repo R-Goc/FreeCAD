@@ -29,6 +29,7 @@
 
 // Python
 #include <Python.h>
+#include <CXX/Objects.hxx>
 
 // standard
 #include <algorithm>
@@ -71,6 +72,9 @@
 #include <set>
 #include <stack>
 #include <string>
+#include <ranges>
+#include <filesystem>
+#include <format>
 #include <string_view>
 #include <unordered_map>
 #include <vector>
