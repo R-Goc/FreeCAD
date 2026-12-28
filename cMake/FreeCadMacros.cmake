@@ -3,36 +3,102 @@ include (CheckCXXSourceRuns)
 # ================================================================================
 # == Macros, mostly for special targets ==========================================
 
-function(fc_copy_sources target_name outpath)
+function(_fc_batch_copy target_name outpath prefer_symlinks)
+    set(_infiles "")
+    set(_outfiles "")
+    set(_dirs "")
+    set(_script_lines "")
+    set(_count 0)
+
+    # ARGN is alternating pairs: infile0 outfile0 infile1 outfile1 ...
+    list(LENGTH ARGN _arg_len)
+    if(_arg_len EQUAL 0)
+        return()
+    endif()
+
+    set(_idx 0)
+    while(_idx LESS _arg_len)
+        list(GET ARGN ${_idx} infile)
+        math(EXPR _idx "${_idx} + 1")
+        list(GET ARGN ${_idx} outfile)
+        math(EXPR _idx "${_idx} + 1")
+
+        get_filename_component(outfile_dir "${outfile}" PATH)
+        list(APPEND _infiles "${infile}")
+        list(APPEND _outfiles "${outfile}")
+        list(APPEND _dirs "${outfile_dir}")
+        math(EXPR _count "${_count} + 1")
+
+        if(prefer_symlinks)
+            string(APPEND _script_lines
+                "if(EXISTS \"${outfile}\" AND NOT IS_SYMLINK \"${outfile}\")\n"
+                "    file(REMOVE_RECURSE \"${outfile}\")\n"
+                "endif()\n"
+                "file(CREATE_LINK \"${infile}\" \"${outfile}\" SYMBOLIC)\n")
+        elseif(IS_DIRECTORY "${infile}")
+            string(APPEND _script_lines
+                "if(IS_SYMLINK \"${outfile}\")\n"
+                "    file(REMOVE \"${outfile}\")\n"
+                "endif()\n"
+                "file(COPY \"${infile}\" DESTINATION \"${outfile_dir}\")\n"
+                "file(TOUCH_NOCREATE \"${outfile}\")\n")
+        else()
+            string(APPEND _script_lines
+                "if(IS_SYMLINK \"${outfile}\")\n"
+                "    file(REMOVE \"${outfile}\")\n"
+                "endif()\n"
+                "file(COPY_FILE \"${infile}\" \"${outfile}\")\n")
+        endif()
+    endwhile()
+
+    list(REMOVE_DUPLICATES _dirs)
+    set(_mkdir_lines "")
+    foreach(_dir IN LISTS _dirs)
+        string(APPEND _mkdir_lines "file(MAKE_DIRECTORY \"${_dir}\")\n")
+    endforeach()
+
+    string(MD5 _batch_hash "${target_name};${outpath};${_infiles}")
+    string(SUBSTRING "${_batch_hash}" 0 12 _batch_hash)
+    set(_batch_dir "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/fc_copy")
+    file(MAKE_DIRECTORY "${_batch_dir}")
+    set(_script "${_batch_dir}/${target_name}_${_batch_hash}.cmake")
+
+    set(_script_content "${_mkdir_lines}${_script_lines}")
+    set(_write_script TRUE)
+    if(EXISTS "${_script}")
+        file(READ "${_script}" _existing_content)
+        if(_existing_content STREQUAL _script_content)
+            set(_write_script FALSE)
+        endif()
+    endif()
+    if(_write_script)
+        file(WRITE "${_script}" "${_script_content}")
+    endif()
+
     if(BUILD_VERBOSE_GENERATION)
-        set(fc_details " (fc_copy_sources called from ${CMAKE_CURRENT_SOURCE_DIR})")
+        set(fc_details " (called from ${CMAKE_CURRENT_SOURCE_DIR})")
     else()
         set(fc_details "")
     endif()
-    if(INSTALL_PREFER_SYMLINKS)
-        set(copy_command create_symlink)
-    else()
-        set(copy_command copy)
-    endif()
 
+    add_custom_command(
+        OUTPUT ${_outfiles}
+        COMMAND "${CMAKE_COMMAND}" -P "${_script}"
+        DEPENDS ${_infiles} "${_script}"
+        COMMENT "Copying ${_count} files for ${target_name} to ${outpath}${fc_details}"
+        VERBATIM
+    )
+    target_sources(${target_name} PRIVATE ${_outfiles})
+endfunction(_fc_batch_copy)
+
+function(fc_copy_sources target_name outpath)
+    set(_pairs "")
     foreach(it ${ARGN})
         get_filename_component(infile ${it} ABSOLUTE)
         get_filename_component(outfile "${outpath}/${it}" ABSOLUTE)
-        # Ensure parent directory exists when copying or creating symlinks
-        get_filename_component(outfile_dir "${outfile}" PATH)
-        if(IS_DIRECTORY ${infile} AND NOT INSTALL_PREFER_SYMLINKS)
-            set(copy_command copy_directory)
-        endif()
-        add_custom_command(
-            # Make sure destination directory exists before copy/symlink
-            COMMAND "${CMAKE_COMMAND}" -E make_directory "${outfile_dir}"
-            COMMAND "${CMAKE_COMMAND}" -E ${copy_command} "${infile}" "${outfile}"
-            OUTPUT  "${outfile}"
-            COMMENT "Copying ${infile} to ${outfile}${fc_details}"
-            MAIN_DEPENDENCY "${infile}"
-        )
-        target_sources(${target_name} PRIVATE "${outfile}")
+        list(APPEND _pairs "${infile}" "${outfile}")
     endforeach(it)
+    _fc_batch_copy("${target_name}" "${outpath}" "${INSTALL_PREFER_SYMLINKS}" ${_pairs})
 endfunction(fc_copy_sources)
 
 MACRO (fc_copy_file_if_different inputfile outputfile)
@@ -69,22 +135,13 @@ ENDMACRO(fc_copy_file_if_different)
 #   ${outpath}/foo/bar.txt
 #
 function(fc_target_copy_resource target_name inpath outpath)
-    if(BUILD_VERBOSE_GENERATION)
-        set(fc_details " (fc_target_copy_resource called from ${CMAKE_CURRENT_SOURCE_DIR})")
-    else()
-        set(fc_details "")
-    endif()
+    set(_pairs "")
     foreach(it ${ARGN})
         get_filename_component(infile "${inpath}/${it}" ABSOLUTE)
         get_filename_component(outfile "${outpath}/${it}" ABSOLUTE)
-        add_custom_command(
-            COMMAND "${CMAKE_COMMAND}" -E copy "${infile}" "${outfile}"
-            OUTPUT  "${outfile}"
-            COMMENT "Copying ${infile} to ${outfile}${fc_details}"
-            MAIN_DEPENDENCY "${infile}"
-        )
-        target_sources(${target_name} PRIVATE "${outfile}")
+        list(APPEND _pairs "${infile}" "${outfile}")
     endforeach(it)
+    _fc_batch_copy("${target_name}" "${outpath}" OFF ${_pairs})
 endfunction(fc_target_copy_resource)
 
 # Function to copy a list of files into a flat directory structure
@@ -99,23 +156,14 @@ endfunction(fc_target_copy_resource)
 #   ${outpath}/bar.txt
 #
 function(fc_target_copy_resource_flat target_name inpath outpath)
-    if(BUILD_VERBOSE_GENERATION)
-        set(fc_details " (fc_target_copy_resource_flat called from ${CMAKE_CURRENT_SOURCE_DIR})")
-    else()
-        set(fc_details "")
-    endif()
+    set(_pairs "")
     foreach(it ${ARGN})
         get_filename_component(infile "${inpath}/${it}" ABSOLUTE)
         get_filename_component(outfile "${it}" NAME)
         get_filename_component(outfile "${outpath}/${outfile}" ABSOLUTE)
-        add_custom_command(
-            COMMAND "${CMAKE_COMMAND}" -E copy "${infile}" "${outfile}"
-            OUTPUT  "${outfile}"
-            COMMENT "Copying ${infile} to ${outfile}${fc_details}"
-            MAIN_DEPENDENCY "${infile}"
-        )
-        target_sources(${target_name} PRIVATE "${outfile}")
+        list(APPEND _pairs "${infile}" "${outfile}")
     endforeach(it)
+    _fc_batch_copy("${target_name}" "${outpath}" OFF ${_pairs})
 endfunction(fc_target_copy_resource_flat)
 
 # It would be a bit cleaner to generate these files in ${CMAKE_CURRENT_BINARY_DIR}
