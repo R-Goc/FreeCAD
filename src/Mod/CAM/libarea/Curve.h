@@ -42,10 +42,12 @@
 # define M_PI 3.14159265358979323846
 #endif
 
+#include <Mod/CAM/libarea/AreaGlobal.h>
+
 namespace heeks
 {
 
-class Line
+class AreaExport Line
 {
 public:
     Point p0;
@@ -57,7 +59,7 @@ public:
     double Dist(const Point& p) const;
 };
 
-class CVertex
+class AreaExport CVertex
 {
 public:
     int m_type;  // 0 - line ( or start point ), 1 - anti-clockwise arc, -1 - clockwise arc
@@ -75,7 +77,7 @@ public:
     bool operator==(const CVertex& other) const = default;
 };
 
-class Span
+class AreaExport Span
 {
     Point NearestPointNotOnSpan(const Point& p) const;
     double Parameter(const Point& p) const;
@@ -106,7 +108,7 @@ public:
     Point GetVector(double fraction) const;
 };
 
-class CCurve
+class AreaExport CCurve
 {
     // a closed curve, please make sure you add an end point, the same as the start point
 

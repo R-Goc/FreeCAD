@@ -102,9 +102,11 @@ struct DebugSVGInfo
     std::vector<Clipper2Lib::Paths64> allFinalClearedPaths;
 };
 
+#include <Mod/CAM/libarea/AreaGlobal.h>
+
 // used to isolate state -> enable potential adding of multi-threaded processing of separate regions
 
-class Adaptive2d
+class AreaExport Adaptive2d
 {
 public:
     Adaptive2d();

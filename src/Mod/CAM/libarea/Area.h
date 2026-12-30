@@ -148,7 +148,7 @@ struct ConversionMetadata
     {}
 };
 
-class CArea
+class AreaExport CArea
 {
 public:
     std::list<CCurve> m_curves;

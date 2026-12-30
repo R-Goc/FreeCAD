@@ -138,16 +138,9 @@ EXECUTE_PROCESS(COMMAND ${Python3_EXECUTABLE} -c
 
 message(STATUS "area module (for Path Workbench) will be installed to: " ${CMAKE_INSTALL_LIBDIR})
 
-if(WIN32)
-    set_target_properties(area-native PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS TRUE)
-    INSTALL(TARGETS area-native
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    )
-else(WIN32)
-    INSTALL(TARGETS area-native
-        DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    )
-endif(WIN32)
+INSTALL(TARGETS area-native
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
 
 # this installs the python library
 install(

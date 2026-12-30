@@ -33,11 +33,12 @@
 #pragma once
 
 #include <cmath>
+#include <Mod/CAM/libarea/AreaGlobal.h>
 
 namespace heeks
 {
 
-class Point
+class AreaExport Point
 {
 public:
     // can be a position, or a vector
@@ -127,6 +128,6 @@ public:
     }
 };
 
-const Point operator*(const double& d, const Point& p);
+AreaExport const Point operator*(const double& d, const Point& p);
 
 }  // namespace heeks
